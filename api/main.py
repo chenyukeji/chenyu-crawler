@@ -361,29 +361,9 @@ def page_context(
     }
 
 
+@app.get("/today", response_class=HTMLResponse, name="today")
 @app.get("/", response_class=HTMLResponse)
 def home(
-    request: Request,
-    saved: bool = False,
-    deleted: bool = False,
-    run_started: bool = False,
-    run_busy: bool = False,
-):
-    return templates.TemplateResponse(
-        request,
-        "index.html",
-        page_context(
-            request,
-            saved=saved,
-            deleted=deleted,
-            run_started=run_started,
-            run_busy=run_busy,
-        ),
-    )
-
-
-@app.get("/today", response_class=HTMLResponse)
-def today(
     request: Request,
     saved: bool = False,
     deleted: bool = False,
